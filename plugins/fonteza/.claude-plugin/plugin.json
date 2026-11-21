@@ -1,7 +1,7 @@
 {
   "name": "fonteza",
-  "version": "0.3.5",
-  "description": "Dados públicos oficiais do Brasil no Claude Code: cadastro de empresas da Receita Federal, números de mercado por CNAE.",
+  "version": "0.3.6",
+  "description": "Consulte CNPJs, pesquise empresas brasileiras e analise setores por CNAE. Cite a fonte e a competência dos dados.",
   "author": {
     "name": "Fonteza",
     "email": "contato@fonteza.com.br",
