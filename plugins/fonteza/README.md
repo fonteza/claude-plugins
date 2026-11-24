@@ -30,7 +30,7 @@ enviam ao MCP os parâmetros necessários para cada consulta, como CNPJ,
 atividade ou município. As consultas são de leitura. A Fonteza registra uso
 para aplicar a cota da conta e utiliza registros técnicos para operar o serviço.
 Os CPFs de sócios retornam mascarados. A base de CNPJs usa a publicação mais
-recente da Receita Federal. [Aviso de privacidade](https://fonteza.com.br/docs/privacidade)
+recente da Receita Federal. [Aviso de privacidade](https://fonteza.com.br/privacidade)
 
 ## Suporte
 
