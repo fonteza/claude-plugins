@@ -36,7 +36,7 @@ Guarde a chave numa variável de ambiente ou num gerenciador de segredos; nunca 
 | Ferramenta | O que faz |
 | --- | --- |
 | `consultar_empresas` | Busca empresas por nome, CNPJ, atividade ou códigos CNAE, com filtros. |
-| `consultar_cnpj` | Cadastro, sócios e despesas federais de um CNPJ. |
+| `consultar_cnpj` | Situação cadastral, dados da empresa e despesas federais do CNPJ. |
 | `consultar_mercado` | Números de mercado de um setor num estado. |
 
 ## Cota

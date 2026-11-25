@@ -1,6 +1,6 @@
 ---
 name: fonteza
-description: Consulta dados públicos oficiais do Brasil pelo MCP da Fonteza — cadastro de empresas da Receita Federal (CNPJ, sócios, CNAE), e números de mercado por setor e estado. Use quando a tarefa pedir dados de empresas brasileiras, CNPJs, CNAEs ou o tamanho de um setor.
+description: Consulta dados públicos oficiais do Brasil pelo MCP da Fonteza, incluindo cadastro de empresas da Receita Federal, despesas federais e números de mercado por setor e estado. Use quando a tarefa pedir dados de empresas brasileiras, CNPJs, CNAEs ou o tamanho de um setor.
 ---
 
 # Fonteza
@@ -14,24 +14,24 @@ Se alguma resposta trouxer `meta.aviso`, como manutenção ou carga em andamento
 | Ferramenta | Para quê | Argumentos principais |
 | --- | --- | --- |
 | `consultar_empresas` | Encontrar empresas por nome, CNPJ, atividade ou códigos CNAE. | `q` e/ou `cnae` (até 10 códigos de 7 dígitos); filtros `uf`, `municipio` (envie também `uf`), `somente_matriz`, `porte` (00/01/03/05), `capital_min`, `capital_max`, `data_inicio_de`, `data_inicio_ate` (YYYY-MM-DD), `tem_email`, `tem_telefone`, `simples` (S/N), `mei` (S/N); `ordenar_por`, `ordem`; `limit` (até 50), `offset` |
-| `consultar_cnpj` | Cadastro, sócios e despesas federais de um CNPJ. | `cnpj` |
+| `consultar_cnpj` | Situação cadastral, dados da empresa e despesas federais do CNPJ. | `cnpj` |
 | `consultar_mercado` | Quantas empresas de um setor existem, abrem e encerram num estado. | `uf` e exatamente um de `cnae`, `categoria` ou `grupo`; `municipio`, `perfil`, `faixa_capital`, `agrupar_por` (municipio, cnae ou faixa_capital) |
 
 A listagem do próprio MCP traz a descrição completa de cada argumento; leia-a quando houver dúvida.
 
 ## Cite a procedência
 
-- Toda resposta com dados da Receita Federal traz `meta.competencia` e `meta.snapshot_id`. Ao apresentar o resultado, cite a competência (e o `snapshot_id` quando o usuário for guardar ou reutilizar o dado), junto com a fonte de `meta.fonte`.
+- Ao apresentar o resultado, cite a fonte de `meta.fonte` e a competência de `meta.competencia`. Inclua `meta.snapshot_id` quando a ferramenta o fornecer e o usuário for guardar ou reutilizar o dado.
 
 ## Receita Federal: só a publicação mais recente
 
 A Fonteza usa exclusivamente a publicação mais recente da Receita Federal. Não há consulta a versões anteriores, comparação entre publicações nem reconstrução do cadastro em outra data. `competencia` e `snapshot_id` identificam a publicação corrente; não são parâmetros.
 
-Se a tarefa pedir histórico ("qual era o endereço em 2022", "quando o sócio saiu"), explique a limitação e responda só com o que a publicação atual contém: datas de abertura, encerramento e entrada de sócios continuam disponíveis. A série mensal de `consultar_mercado` agrupa datas dessa publicação; não é uma série de cadastros mensais.
+Se a tarefa pedir histórico, use a publicação atual para responder com as datas disponíveis, como a abertura da empresa. A série mensal de `consultar_mercado` agrupa datas cadastrais dessa publicação.
 
-## CPFs ficam mascarados
+## Dados pessoais
 
-Os CPFs de sócios chegam mascarados, como a Receita os publica. Nunca tente desmascarar, completar ou inferir um CPF, nem cruze fontes para identificar uma pessoa física. Telefone e e-mail são os cadastrais da empresa; trate-os como dado de contato, não como dado para perfilar pessoas.
+Se pedirem o CPF de uma pessoa, explique que a consulta cobre o cadastro da empresa. Nunca tente desmascarar, completar ou inferir um CPF, nem cruze fontes para identificar uma pessoa física.
 
 ## Buscas amplas: confirme antes
 
