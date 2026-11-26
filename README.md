@@ -5,8 +5,7 @@ Plugin oficial da [Fonteza](https://fonteza.com.br) para o [Claude Code](https:/
 Com ele, o Claude consulta dados públicos oficiais do Brasil:
 
 - cadastro de empresas da Receita Federal: CNPJ, endereço, CNAEs, porte, situação e sócios (CPFs mascarados);
-- números de mercado de um setor num estado: empresas ativas, aberturas e encerramentos;
-- empenhos, liquidações e pagamentos federais a uma empresa.
+- números de mercado de um setor num estado: empresas ativas, aberturas e encerramentos.
 
 ## Instalação
 
@@ -36,7 +35,7 @@ Guarde a chave numa variável de ambiente ou num gerenciador de segredos; nunca 
 | Ferramenta | O que faz |
 | --- | --- |
 | `consultar_empresas` | Busca empresas por nome, CNPJ, atividade ou códigos CNAE, com filtros. |
-| `consultar_cnpj` | Situação cadastral, dados da empresa e despesas federais do CNPJ. |
+| `consultar_cnpj` | Situação cadastral e dados da empresa. |
 | `consultar_mercado` | Números de mercado de um setor num estado. |
 
 ## Cota

@@ -1,6 +1,6 @@
 ---
 name: fonteza
-description: Consulta dados públicos oficiais do Brasil pelo MCP da Fonteza, incluindo cadastro de empresas da Receita Federal, despesas federais e números de mercado por setor e estado. Use quando a tarefa pedir dados de empresas brasileiras, CNPJs, CNAEs ou o tamanho de um setor.
+description: Consulta dados públicos oficiais do Brasil pelo MCP da Fonteza, incluindo cadastro de empresas da Receita Federal e números de mercado por setor e estado. Use quando a tarefa pedir dados de empresas brasileiras, CNPJs, CNAEs ou o tamanho de um setor.
 ---
 
 # Fonteza
@@ -14,7 +14,7 @@ Se alguma resposta trouxer `meta.aviso`, como manutenção ou carga em andamento
 | Ferramenta | Para quê | Argumentos principais |
 | --- | --- | --- |
 | `consultar_empresas` | Encontrar empresas por nome, CNPJ, atividade ou códigos CNAE. | `q` e/ou `cnae` (até 10 códigos de 7 dígitos); filtros `uf`, `municipio` (envie também `uf`), `somente_matriz`, `porte` (00/01/03/05), `capital_min`, `capital_max`, `data_inicio_de`, `data_inicio_ate` (YYYY-MM-DD), `tem_email`, `tem_telefone`, `simples` (S/N), `mei` (S/N); `ordenar_por`, `ordem`; `limit` (até 50), `offset` |
-| `consultar_cnpj` | Situação cadastral, dados da empresa e despesas federais do CNPJ. | `cnpj` |
+| `consultar_cnpj` | Situação cadastral e dados da empresa. | `cnpj` |
 | `consultar_mercado` | Quantas empresas de um setor existem, abrem e encerram num estado. | `uf` e exatamente um de `cnae`, `categoria` ou `grupo`; `municipio`, `perfil`, `faixa_capital`, `agrupar_por` (municipio, cnae ou faixa_capital) |
 
 A listagem do próprio MCP traz a descrição completa de cada argumento; leia-a quando houver dúvida.

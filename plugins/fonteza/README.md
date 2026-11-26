@@ -6,8 +6,6 @@ Conecte o Claude à base de CNPJs da Receita Federal pelo MCP remoto da
 Fonteza. Consulte a situação cadastral de um fornecedor, encontre empresas
 por atividade e município ou veja números de mercado por CNAE. Nas respostas
 com dados da Receita Federal, cite a fonte e o mês de referência da publicação.
-A consulta por CNPJ também pode retornar despesas federais com a empresa,
-com origem no Portal da Transparência.
 
 ## Conecte sua conta
 
