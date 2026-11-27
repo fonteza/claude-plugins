@@ -27,7 +27,11 @@ A listagem do próprio MCP traz a descrição completa de cada argumento; leia-a
 
 A Fonteza usa exclusivamente a publicação mais recente da Receita Federal. Não há consulta a versões anteriores, comparação entre publicações nem reconstrução do cadastro em outra data. `competencia` e `snapshot_id` identificam a publicação corrente; não são parâmetros.
 
-Se a tarefa pedir histórico, use a publicação atual para responder com as datas disponíveis, como a abertura da empresa. A série mensal de `consultar_mercado` agrupa datas cadastrais dessa publicação.
+Quando o pedido depender de uma versão anterior, como comparar endereços entre versões de 2022, explique a limitação e encerre sem chamar ferramentas. Consulte datas cadastrais, como a abertura de uma empresa, quando o usuário pedir essas datas. A série mensal de `consultar_mercado` agrupa datas cadastrais da publicação atual.
+
+## Alterações cadastrais
+
+Se pedirem para alterar um registro, explique que a Fonteza é somente de leitura. Responda sem chamar ferramentas ou pedir os novos dados cadastrais.
 
 ## Dados pessoais
 
