@@ -4,7 +4,8 @@ Dados oficiais que seu agente sabe citar.
 
 Conecte o Claude à base de CNPJs da Receita Federal pelo MCP remoto da
 Fonteza. Consulte a situação cadastral de um fornecedor, encontre empresas
-por atividade e município ou veja números de mercado por CNAE. Nas respostas
+por atividade e município, veja números de mercado por CNAE ou a frota de
+veículos da Senatran. Nas respostas
 com dados da Receita Federal, cite a fonte e o mês de referência da publicação.
 
 ## Conecte sua conta
@@ -19,6 +20,7 @@ teste ou com um plano ativo. [Guia de conexão](https://fonteza.com.br/docs/agen
 - **Consulta por CNPJ.** “Confira a situação cadastral do CNPJ 00.000.000/0001-91. Informe a fonte e o mês de referência.”
 - **Busca de empresas.** “Encontre até cinco empresas com ‘Banco do Brasil’ no nome no Distrito Federal. Mostre apenas razão social, CNPJ e município. Cite a fonte.”
 - **Números de mercado.** “Quantos estabelecimentos do CNAE 5611-2/01 estão ativos no Paraná? Informe a fonte e o mês de referência.”
+- **Frota de veículos.** “Quantos veículos estão registrados na frota da Senatran em São Paulo? Informe a fonte e o mês de referência.”
 
 ## Dados e privacidade
 
