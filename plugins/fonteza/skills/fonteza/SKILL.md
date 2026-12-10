@@ -54,7 +54,7 @@ Cada chamada bem-sucedida a uma ferramenta de dados consome uma unidade da cota 
 
 ## Leitura correta dos números de mercado
 
-`consultar_mercado` conta estabelecimentos de empresas (natureza jurídica 2xxx), só pelo CNAE principal. Encerramento é baixada ou inapta. MEI nunca é somado a ME. `demais` é o porte acima de EPP e não separa média de grande empresa. Capital social é o declarado, não faturamento, e cada filial leva o capital da empresa. Para comparar estados, faça uma chamada por estado. Meses sem aberturas ou encerramentos não aparecem: preencha zeros.
+`consultar_mercado` conta estabelecimentos de empresas (natureza jurídica 2xxx), só pelo CNAE principal. Encerramento é baixada ou inapta, e `inaptas` em cada mês diz quantos dos encerramentos são inaptas (a Receita as declara em lote, o que causa picos). MEI nunca é somado a ME. `demais` é o porte acima de EPP e não separa média de grande empresa. Capital social é o declarado, não faturamento, e cada filial leva o capital da empresa. Para comparar estados, faça uma chamada por estado. Meses sem aberturas ou encerramentos não aparecem: preencha zeros. Em `consultar_cnpj` e `consultar_empresas`, a situação cadastral vem como código: 02 ativa, 04 inapta, 08 baixada, 01 nula, 03 suspensa.
 
 ## Erros
 
