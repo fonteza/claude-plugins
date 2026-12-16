@@ -1,7 +1,7 @@
 {
   "name": "fonteza",
-  "version": "0.3.8",
-  "description": "Consulte CNPJs, pesquise empresas brasileiras e analise setores por CNAE. Cite a fonte e a competência dos dados.",
+  "version": "0.3.9",
+  "description": "Consulte CNPJs, pesquise empresas, analise setores por CNAE e veja a frota de veículos por estado ou município no Brasil.",
   "author": {
     "name": "Fonteza",
     "email": "contato@fonteza.com.br",
@@ -15,6 +15,8 @@
     "brasil",
     "cnpj",
     "receita-federal",
+    "senatran",
+    "frota",
     "dados-publicos",
     "mcp"
   ]
