@@ -14,8 +14,8 @@ Se alguma resposta trouxer `meta.aviso`, como manutenção ou carga em andamento
 | Ferramenta | Para quê | Argumentos principais |
 | --- | --- | --- |
 | `consultar_atividades` | Achar os códigos CNAE de uma atividade descrita em palavras. Gratuita. | `q` |
-| `consultar_empresas` | Encontrar empresas por nome, CNPJ, atividade ou códigos CNAE. | `q` e/ou `cnae` (até 10 códigos de 7 dígitos); filtros `uf`, `municipio` (envie também `uf`), `somente_matriz`, `porte` (00/01/03/05), `capital_min`, `capital_max`, `data_inicio_de`, `data_inicio_ate` (YYYY-MM-DD), `tem_email`, `tem_telefone`, `simples` (S/N), `mei` (S/N); `ordenar_por`, `ordem`; `limit` (até 50), `offset` |
-| `consultar_cnpj` | Situação cadastral e dados da empresa. | `cnpj` |
+| `consultar_empresas` | Encontrar empresas por nome, CNPJ, atividade ou códigos CNAE, com telefone e e-mail cadastrais. | `q` e/ou `cnae` (até 10 códigos de 7 dígitos); filtros `uf`, `municipio` (envie também `uf`), `somente_matriz`, `porte` (00/01/03/05), `capital_min`, `capital_max`, `data_inicio_de`, `data_inicio_ate` (YYYY-MM-DD), `tem_email`, `tem_telefone`, `simples` (S/N), `mei` (S/N); `ordenar_por`, `ordem`; `limit` (até 50), `offset` |
+| `consultar_cnpj` | Situação cadastral e dados da empresa, com telefone e e-mail. | `cnpj` |
 | `consultar_mercado` | Quantas empresas de um setor existem, abrem e encerram num estado. | `uf` e exatamente um de `cnae`, `categoria` ou `grupo`; `municipio`, `perfil`, `faixa_capital`, `agrupar_por` (municipio, cnae ou faixa_capital) |
 | `consultar_frota_senatran` | Frota de veículos da Senatran: total e contagens por tipo. Sem filtro, consulta o Brasil. Os totais do Brasil e das UFs incluem veículos sem município informado. | `uf`; `municipio` (código IBGE de 7 dígitos, ou o nome usado pela Senatran junto com `uf`) |
 
