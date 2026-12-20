@@ -13,10 +13,13 @@ Se alguma resposta trouxer `meta.aviso`, como manutenção ou carga em andamento
 
 | Ferramenta | Para quê | Argumentos principais |
 | --- | --- | --- |
+| `consultar_atividades` | Achar os códigos CNAE de uma atividade descrita em palavras. Gratuita. | `q` |
 | `consultar_empresas` | Encontrar empresas por nome, CNPJ, atividade ou códigos CNAE. | `q` e/ou `cnae` (até 10 códigos de 7 dígitos); filtros `uf`, `municipio` (envie também `uf`), `somente_matriz`, `porte` (00/01/03/05), `capital_min`, `capital_max`, `data_inicio_de`, `data_inicio_ate` (YYYY-MM-DD), `tem_email`, `tem_telefone`, `simples` (S/N), `mei` (S/N); `ordenar_por`, `ordem`; `limit` (até 50), `offset` |
 | `consultar_cnpj` | Situação cadastral e dados da empresa. | `cnpj` |
 | `consultar_mercado` | Quantas empresas de um setor existem, abrem e encerram num estado. | `uf` e exatamente um de `cnae`, `categoria` ou `grupo`; `municipio`, `perfil`, `faixa_capital`, `agrupar_por` (municipio, cnae ou faixa_capital) |
 | `consultar_frota_senatran` | Frota de veículos da Senatran: total e contagens por tipo. Sem filtro, consulta o Brasil. Os totais do Brasil e das UFs incluem veículos sem município informado. | `uf`; `municipio` (código IBGE de 7 dígitos, ou o nome usado pela Senatran junto com `uf`) |
+
+Quando o usuário descrever o setor em palavras ("barbearias"), chame `consultar_atividades` primeiro e envie os `codigos` em `cnae`.
 
 A listagem do próprio MCP traz a descrição completa de cada argumento; leia-a quando houver dúvida.
 
@@ -43,15 +46,15 @@ Se pedirem o CPF de uma pessoa, explique que a consulta cobre o cadastro da empr
 Uma busca que exigiria varrer boa parte da base volta com o erro `busca_ampla_requer_confirmacao`. Pelo MCP não há como forçar a varredura: estreite a busca.
 
 - Antes de rodar uma busca vaga ("todas as empresas de tecnologia do Brasil"), confirme com o usuário o recorte: estado, município, um CNAE mais específico.
-- Ao receber o erro, use `meta.cnaes_sugeridos`, quando vier, para propor códigos CNAE ao usuário e refaça com `uf`, `municipio` ou um código mais específico. Não repita a mesma chamada.
+- Ao receber o erro, use `cnaes_sugeridos`, quando vier, para propor códigos CNAE ao usuário e refaça com `uf`, `municipio` ou um código mais específico. Não repita a mesma chamada.
 - Para contagens, prefira `consultar_mercado` a paginar `consultar_empresas`: `consultar_empresas` não traz total (`total` vem `null`); pagine com `offset` enquanto `has_more` for verdadeiro.
 
 ## Cota
 
-Cada chamada bem-sucedida a uma ferramenta de dados consome uma unidade da cota diária da conta, mesmo com resultado vazio. A listagem de ferramentas, argumentos inválidos, falhas e timeouts não consomem.
+Cada chamada bem-sucedida a uma ferramenta de dados consome uma unidade da cota diária da conta, mesmo com resultado vazio. `consultar_atividades`, a listagem de ferramentas, argumentos inválidos, falhas e timeouts não consomem.
 
 - Não pagine nem repita chamadas sem necessidade; peça ao usuário antes de percorrer muitas páginas.
-- Ao atingir a cota, o MCP responde que a cota diária foi atingida. Pare e avise o usuário; a contagem recomeça à meia-noite de Brasília.
+- Ao atingir a cota, o MCP responde `cota_diaria_esgotada`. Com `creditos_esgotados`, os créditos voltam no dia 1º. Pare e avise o usuário; a contagem recomeça à meia-noite de Brasília.
 
 ## Leitura correta dos números de mercado
 
@@ -59,4 +62,4 @@ Cada chamada bem-sucedida a uma ferramenta de dados consome uma unidade da cota 
 
 ## Erros
 
-Erros voltam como JSON com `codigo` e `mensagem` (ou `erro`). Leia o código antes de tentar de novo: `parametros_invalidos` pede corrigir argumentos; `*_indisponiveis` e `base_indisponivel` pedem avisar o usuário, não repetir em laço.
+Erros voltam como JSON com `codigo` e `mensagem`. Leia o código antes de tentar de novo: `parametros_invalidos` pede corrigir argumentos; `cnpj_nao_encontrado` diz que o CNPJ não está na publicação atual; `consulta_indisponivel` e `base_indisponivel` pedem avisar o usuário, não repetir em laço.

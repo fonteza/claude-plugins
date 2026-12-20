@@ -35,6 +35,7 @@ Guarde a chave numa variável de ambiente ou num gerenciador de segredos; nunca 
 
 | Ferramenta | O que faz |
 | --- | --- |
+| `consultar_atividades` | Encontra os códigos CNAE de uma atividade. Gratuita. |
 | `consultar_empresas` | Busca empresas por nome, CNPJ, atividade ou códigos CNAE, com filtros. |
 | `consultar_cnpj` | Situação cadastral e dados da empresa. |
 | `consultar_mercado` | Números de mercado de um setor num estado. |
