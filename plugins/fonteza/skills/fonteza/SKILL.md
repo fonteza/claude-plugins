@@ -1,6 +1,6 @@
 ---
 name: fonteza
-description: Consulta dados públicos oficiais do Brasil pelo MCP da Fonteza, incluindo cadastro de empresas da Receita Federal, números de mercado por setor e estado e a frota de veículos da Senatran. Use quando a tarefa pedir dados de empresas brasileiras, CNPJs, CNAEs, o tamanho de um setor ou a frota de veículos de um estado ou município.
+description: Consulta dados públicos oficiais do Brasil pelo MCP da Fonteza, incluindo cadastro de empresas da Receita Federal, obras de construção registradas por empresas, números de mercado por setor e estado e a frota de veículos da Senatran. Use quando a tarefa pedir dados de empresas brasileiras, CNPJs, CNAEs, obras e construtoras, o tamanho de um setor ou a frota de veículos de um estado ou município.
 ---
 
 # Fonteza
@@ -17,6 +17,7 @@ Se alguma resposta trouxer `meta.aviso`, como manutenção ou carga em andamento
 | `consultar_empresas` | Encontrar empresas por nome, CNPJ, atividade ou códigos CNAE, com telefone e e-mail cadastrais. | `q` e/ou `cnae` (até 10 códigos de 7 dígitos); filtros `uf`, `municipio` (envie também `uf`), `somente_matriz`, `porte` (00/01/03/05), `capital_min`, `capital_max`, `data_inicio_de`, `data_inicio_ate` (YYYY-MM-DD), `tem_email`, `tem_telefone`, `simples` (S/N), `mei` (S/N); `ordenar_por`, `ordem`; `limit` (até 50), `offset` |
 | `consultar_cnpj` | Situação cadastral e dados da empresa, com telefone e e-mail. | `cnpj` |
 | `consultar_mercado` | Quantas empresas de um setor existem, abrem e encerram num estado. | `uf` e exatamente um de `cnae`, `categoria` ou `grupo`; `municipio`, `perfil`, `faixa_capital`, `agrupar_por` (municipio, cnae ou faixa_capital) |
+| `consultar_obras` | Obras de construção de empresas (Cadastro Nacional de Obras), da mais nova à mais antiga, com telefone e e-mail da empresa responsável. | `uf` ou `cnpj`; `municipio` (envie também `uf`), `tipo`, `categoria`, `qualificacao`, `situacao` (sem ela, só as ativas), `registrada_de`, `registrada_ate` (YYYY-MM-DD), `area_min`; `limit` (até 50), `offset` |
 | `consultar_frota_senatran` | Frota de veículos da Senatran: total e contagens por tipo. Sem filtro, consulta o Brasil. Os totais do Brasil e das UFs incluem veículos sem município informado. | `uf`; `municipio` (código IBGE de 7 dígitos, ou o nome usado pela Senatran junto com `uf`) |
 
 Quando o usuário descrever o setor em palavras ("barbearias"), chame `consultar_atividades` primeiro e envie os `codigos` em `cnae`.
@@ -32,6 +33,14 @@ A listagem do próprio MCP traz a descrição completa de cada argumento; leia-a
 A Fonteza usa exclusivamente a publicação mais recente da Receita Federal. Não há consulta a versões anteriores, comparação entre publicações nem reconstrução do cadastro em outra data. `competencia` e `snapshot_id` identificam a publicação corrente; não são parâmetros.
 
 Quando o pedido depender de uma versão anterior, como comparar endereços entre versões de 2022, explique a limitação e encerre sem chamar ferramentas. Consulte datas cadastrais, como a abertura de uma empresa, quando o usuário pedir essas datas. A série mensal de `consultar_mercado` agrupa datas cadastrais da publicação atual.
+
+## Obras: a empresa responsável nem sempre é a construtora
+
+`responsavel.qualificacao` diz o papel da empresa: construtora, incorporadora, dono da obra, proprietário do imóvel ou consórcio. Chame de construtora só quem vem como `construtora`; quando o usuário quiser quem constrói, filtre por `qualificacao=construtora`.
+
+Para prédios residenciais em construção, use `tipo=residencial_multifamiliar` e `categoria=obra_nova`. Uma obra `ativa` não foi encerrada no cadastro, mas pode já ter terminado. Cite a data do arquivo, em `meta.data_arquivo`.
+
+Obras de pessoas físicas não entram. Casas e obras sem tipo declarado vêm sem rua, número e CEP, por privacidade: não tente descobrir o endereço.
 
 ## Alterações cadastrais
 

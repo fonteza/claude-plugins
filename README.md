@@ -4,7 +4,8 @@ Plugin oficial da [Fonteza](https://fonteza.com.br) para o [Claude Code](https:/
 
 Com ele, o Claude consulta dados públicos oficiais do Brasil:
 
-- cadastro de empresas da Receita Federal: CNPJ, endereço, CNAEs, porte, situação e sócios (CPFs mascarados);
+- cadastro de empresas da Receita Federal: CNPJ, município, atividade, porte, situação, telefone e e-mail;
+- obras de construção registradas por empresas no Cadastro Nacional de Obras, com a empresa responsável;
 - números de mercado de um setor num estado: empresas ativas, aberturas e encerramentos;
 - frota de veículos registrada na Senatran, no Brasil, numa UF ou num município.
 
@@ -39,6 +40,8 @@ Guarde a chave numa variável de ambiente ou num gerenciador de segredos; nunca 
 | `consultar_empresas` | Busca empresas por nome, CNPJ, atividade ou códigos CNAE, com filtros. |
 | `consultar_cnpj` | Situação cadastral e dados da empresa. |
 | `consultar_mercado` | Números de mercado de um setor num estado. |
+| `consultar_obras` | Obras de construção de empresas por lugar, tipo e data, com telefone e e-mail da empresa responsável. |
+| `consultar_frota_senatran` | Frota de veículos por tipo, no Brasil, numa UF ou num município. |
 
 ## Cota
 
@@ -48,7 +51,7 @@ Cada chamada bem-sucedida a uma ferramenta de dados consome uma unidade da cota 
 
 - A Fonteza usa só a publicação mais recente da Receita Federal. Não há consulta a versões anteriores do cadastro.
 - Toda resposta traz a fonte e, para dados da Receita, a competência e o `snapshot_id` da publicação.
-- CPFs de sócios chegam mascarados, como a Receita os publica.
+- O quadro de sócios não faz parte das respostas. Na lista de obras, as casas vêm sem endereço.
 
 Documentação completa: [fonteza.com.br/docs/agentes](https://fonteza.com.br/docs/agentes).
 

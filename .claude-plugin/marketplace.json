@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "fonteza",
-  "description": "Dados públicos sobre empresas e frotas de veículos no Brasil.",
+  "description": "Dados públicos sobre empresas, obras e frotas de veículos no Brasil.",
   "owner": {
     "name": "Fonteza",
     "email": "contato@fonteza.com.br"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "fonteza",
-      "description": "Consulte CNPJs, pesquise empresas, analise setores por CNAE e veja a frota de veículos por estado ou município no Brasil.",
+      "description": "Consulte CNPJs, pesquise empresas, encontre obras de construção, analise setores por CNAE e veja a frota de veículos por estado ou município no Brasil.",
       "source": "./plugins/fonteza",
       "category": "data",
       "homepage": "https://fonteza.com.br"
