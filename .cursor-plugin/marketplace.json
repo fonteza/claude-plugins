@@ -1,0 +1,16 @@
+{
+  "name": "fonteza",
+  "owner": {
+    "name": "Fonteza",
+    "email": "contato@fonteza.com.br"
+  },
+  "metadata": {
+    "description": "Dados públicos sobre empresas, obras e frotas de veículos no Brasil."
+  },
+  "plugins": [
+    {
+      "name": "fonteza",
+      "source": "grok-bot"
+    }
+  ]
+}

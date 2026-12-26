@@ -1,6 +1,6 @@
-# Fonteza para Claude Code
+# Plugins da Fonteza
 
-Plugin oficial da [Fonteza](https://fonteza.com.br) para o [Claude Code](https://claude.com/claude-code). Ele conecta o Claude Code ao MCP remoto da Fonteza e instala uma skill que ensina o Claude a consultar os dados corretamente.
+Plugins oficiais da [Fonteza](https://fonteza.com.br). Os do [Google Antigravity](https://github.com/fonteza/plugins/tree/main/antigravity) e do [Grok Bot](https://github.com/fonteza/plugins/tree/main/grok-bot) têm instruções próprias. Esta página trata do plugin para o [Claude Code](https://claude.com/claude-code), que conecta o Claude Code ao MCP remoto da Fonteza e instala uma skill que ensina o Claude a consultar os dados corretamente.
 
 Com ele, o Claude consulta dados públicos oficiais do Brasil:
 
@@ -14,15 +14,13 @@ Com ele, o Claude consulta dados públicos oficiais do Brasil:
 No Claude Code:
 
 ```
-/plugin marketplace add fonteza/claude-plugins
+/plugin marketplace add fonteza/plugins
 /plugin install fonteza@fonteza
 ```
 
 Depois, rode `/mcp`, escolha `fonteza` e entre com a sua conta Fonteza no navegador. Não é preciso copiar chave.
 
 Para conferir, peça ao Claude: "Quantas empresas de padaria estão ativas em Curitiba?". Ele chama `consultar_mercado`.
-
-Usa o Google Antigravity? O plugin dele fica na pasta [`antigravity`](https://github.com/fonteza/claude-plugins/tree/main/antigravity).
 
 ## Alternativa: chave de API
 

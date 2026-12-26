@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "fonteza",
   "displayName": "Fonteza",
-  "version": "0.3.15",
+  "version": "0.3.16",
   "description": "Consulte CNPJs, pesquise empresas, encontre obras de construção, analise setores por CNAE e veja a frota de veículos por estado ou município no Brasil.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
@@ -16,7 +16,7 @@
     "url": "https://fonteza.com.br"
   },
   "homepage": "https://fonteza.com.br/docs/agentes",
-  "repository": "https://github.com/fonteza/claude-plugins",
+  "repository": "https://github.com/fonteza/plugins",
   "license": "MIT",
   "keywords": [
     "brasil",

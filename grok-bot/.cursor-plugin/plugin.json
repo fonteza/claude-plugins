@@ -1,0 +1,25 @@
+{
+  "name": "fonteza",
+  "displayName": "Fonteza",
+  "version": "0.3.16",
+  "description": "Consulte CNPJs, pesquise empresas, encontre obras de construção, analise setores por CNAE e veja a frota de veículos por estado ou município no Brasil.",
+  "author": {
+    "name": "Fonteza",
+    "email": "contato@fonteza.com.br"
+  },
+  "homepage": "https://fonteza.com.br/docs/agentes",
+  "repository": "https://github.com/fonteza/plugins",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "mcpServers": "./mcp.json",
+  "keywords": [
+    "brasil",
+    "cnpj",
+    "receita-federal",
+    "senatran",
+    "frota",
+    "obras",
+    "dados-publicos",
+    "mcp"
+  ]
+}

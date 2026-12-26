@@ -14,7 +14,7 @@ Com ele, o agente consulta dados públicos oficiais do Brasil:
 No terminal:
 
 ```bash
-agy plugin install https://github.com/fonteza/claude-plugins/tree/main/antigravity
+agy plugin install https://github.com/fonteza/plugins/tree/main/antigravity
 ```
 
 Depois, abra `/plugin` no Antigravity CLI ou **Plugins > Installed** no aplicativo, escolha **Fonteza** e entre com a sua conta Fonteza no navegador. Não é preciso copiar chave. Você precisa de uma conta com acesso à API e ao MCP durante o período de teste ou com um plano ativo.
