@@ -22,6 +22,8 @@ Depois, rode `/mcp`, escolha `fonteza` e entre com a sua conta Fonteza no navega
 
 Para conferir, peça ao Claude: "Quantas empresas de padaria estão ativas em Curitiba?". Ele chama `consultar_mercado`.
 
+Usa o Google Antigravity? O plugin dele fica na pasta [`antigravity`](https://github.com/fonteza/claude-plugins/tree/main/antigravity).
+
 ## Alternativa: chave de API
 
 Se preferir não usar o login pelo navegador, ou se o seu ambiente não abre um navegador, crie uma chave no [painel](https://fonteza.com.br/app/login), em **Chaves de API**, e adicione o MCP direto:

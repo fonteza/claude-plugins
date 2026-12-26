@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "fonteza",
+  "displayName": "Fonteza",
+  "version": "0.3.15",
+  "description": "Consulte CNPJs, pesquise empresas, encontre obras de construção, analise setores por CNAE e veja a frota de veículos por estado ou município no Brasil.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Confira a situação cadastral do CNPJ 00.000.000/0001-91 e cite a fonte.",
+    "Encontre até três empresas com Banco do Brasil no nome no Distrito Federal.",
+    "Quantos estabelecimentos do CNAE 5611-2/01 estão ativos no Paraná?"
+  ],
+  "author": {
+    "name": "Fonteza",
+    "email": "contato@fonteza.com.br",
+    "url": "https://fonteza.com.br"
+  },
+  "homepage": "https://fonteza.com.br/docs/agentes",
+  "repository": "https://github.com/fonteza/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "brasil",
+    "cnpj",
+    "receita-federal",
+    "senatran",
+    "frota",
+    "obras",
+    "dados-publicos",
+    "mcp"
+  ]
+}
